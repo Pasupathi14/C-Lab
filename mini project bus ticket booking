@@ -1,0 +1,97 @@
+
+#include <stdio.h>
+#include <string.h>
+
+#define TOTAL_SEATS 10
+
+struct Passenger {
+    char name[50];
+    int booked;
+};
+
+int main() {
+    struct Passenger seats[TOTAL_SEATS] = {0};
+    int choice, seat, i;
+
+    while (1) {
+
+        printf("\n===== BUS TICKET BOOKING SYSTEM =====\n");
+        printf("1. Book Ticket\n");
+        printf("2. View Available Seats\n");
+        printf("3. Cancel Ticket\n");
+        printf("4. Exit\n");
+
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch (choice) {
+
+            case 1:
+                printf("Enter seat number (1-10): ");
+                scanf("%d", &seat);
+
+                if (seat < 1 || seat > TOTAL_SEATS) {
+                    printf("Invalid seat number!\n");
+                }
+                else if (seats[seat - 1].booked == 1) {
+                    printf("Seat already booked!\n");
+                }
+                else {
+                    printf("Enter passenger name: ");
+                    scanf(" %49[^\n]",
+                          seats[seat - 1].name);
+
+                    seats[seat - 1].booked = 1;
+
+                    printf("\nTicket booked successfully!\n");
+                    printf("Passenger: %s\n",
+                           seats[seat - 1].name);
+                    printf("Seat Number: %d\n", seat);
+                }
+                break;
+
+            case 2:
+                printf("\n===== SEAT STATUS =====\n");
+
+                for (i = 0; i < TOTAL_SEATS; i++) {
+                    printf("Seat %d : ",
+                           i + 1);
+
+                    if (seats[i].booked == 1) {
+                        printf("Booked\n");
+                    }
+                    else {
+                        printf("Available\n");
+                    }
+                }
+                break;
+
+            case 3:
+                printf("Enter seat number to cancel: ");
+                scanf("%d", &seat);
+
+                if (seat < 1 || seat > TOTAL_SEATS) {
+                    printf("Invalid seat number!\n");
+                }
+                else if (seats[seat - 1].booked == 0) {
+                    printf("Seat is not booked!\n");
+                }
+                else {
+                    seats[seat - 1].booked = 0;
+                    strcpy(seats[seat - 1].name, "");
+
+                    printf("Ticket cancelled successfully!\n");
+                }
+                break;
+
+            case 4:
+                printf("Thank you!\n");
+                return 0;
+
+            default:
+                printf("Invalid choice! Try again.\n");
+        }
+    }
+
+    return 0;
+}
